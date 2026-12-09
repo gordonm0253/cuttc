@@ -41,7 +41,7 @@
     "rollup": "^4.59.0",
     "protobufjs": "^7.6.3",
     "@grpc/grpc-js": "^1.14.5",
-    "websocket-driver": ">=0.7.5",
+    "websocket-driver": "^0.8.3",
     "js-yaml": ">=5.4.1",
     "minimatch": "patch:minimatch@npm%3A11.0.11#~/.yarn/patches/minimatch-npm-11.0.11-4cdd0fa6d7.patch"
   },
