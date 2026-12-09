@@ -1,7 +1,8 @@
 # minimatch compatibility patch
 
-The root resolution upgrades all minimatch consumers to 11.0.1 to address
-[GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249).
+The root resolution pins all minimatch consumers to a patched 11.x release that
+addresses [glob expansion amplification](https://github.com/advisories/GHSA-g3hv-75wg-m249)
+and [quadratic wildcard compilation](https://github.com/advisories/GHSA-cf2h-pxjq-68xw).
 
 ESLint 9's configuration packages still use a default ESM import, and several
 eslint-plugin-react 7 rules call the CommonJS export as a function. The patch

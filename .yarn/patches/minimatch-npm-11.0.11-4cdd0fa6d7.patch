@@ -1,22 +1,24 @@
 diff --git a/dist/commonjs/index.js b/dist/commonjs/index.js
-index ec1981d9a738ecf28d63190e27506ff0e600bf79..c78283f789f3926f67a4aa520cc9bcf4db2df70b 100644
+index 6bca753ef70ddb8a5f3e76c63cb9b1a98bb91fe3..7bcde904c55edb9e1b2c8d57358ec10242fe5d54 100644
 --- a/dist/commonjs/index.js
 +++ b/dist/commonjs/index.js
-@@ -1509,4 +1509,6 @@ Object.defineProperty(exports, "unescape", { enumerable: true, get: function ()
+@@ -1884,4 +1884,6 @@ Object.defineProperty(exports, "unescape", { enumerable: true, get: function ()
  exports.minimatch.Minimatch = Minimatch;
  exports.minimatch.escape = escape_js_1.escape;
  exports.minimatch.unescape = unescape_js_1.unescape;
 +// Preserve the callable CommonJS API used by ESLint's React plugin.
 +module.exports = Object.assign(exports.minimatch, exports);
  //# sourceMappingURL=index.js.map
+\ No newline at end of file
 diff --git a/dist/esm/index.js b/dist/esm/index.js
-index ab804c2db6951836630594a59844233756d3957c..b14ac772f563cb332a8a9c6355e61ba3137d6709 100644
+index 7a453a4679eb91ba469dfcc95118b7ece0cd572a..75734173586019e29b149e884103143806387f9c 100644
 --- a/dist/esm/index.js
 +++ b/dist/esm/index.js
-@@ -1498,4 +1498,6 @@ export { unescape } from './unescape.js';
+@@ -1873,4 +1873,6 @@ export { unescape } from './unescape.js';
  minimatch.Minimatch = Minimatch;
  minimatch.escape = escape;
  minimatch.unescape = unescape;
 +// Preserve the default import used by ESLint 9's configuration packages.
 +export default minimatch;
  //# sourceMappingURL=index.js.map
+\ No newline at end of file

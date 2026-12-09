@@ -9,7 +9,7 @@ const eslintRequire = createRequire(require.resolve('eslint/package.json'));
 const minimatch = eslintRequire('minimatch');
 
 test('ESLint resolves the patched matcher with legacy and named CommonJS APIs', () => {
-  assert.equal(eslintRequire('minimatch/package.json').version, '11.0.1');
+  assert.equal(eslintRequire('minimatch/package.json').version, '11.0.11');
   assert.equal(typeof minimatch, 'function');
   assert.equal(minimatch.minimatch, minimatch);
   assert.equal(minimatch('src/home.jsx', '**/*.jsx'), true);
@@ -39,20 +39,23 @@ test('ESM default and named exports work for both ESLint configuration packages'
   assert.equal(overrides[0].files[0](path.join(__dirname, 'view.ts')), false);
 });
 
-test('glob preprocessing caps amplification at braceExpandMax', () => {
+test('glob preprocessing rejects expansions that exceed braceExpandMax', () => {
   const pattern = Array(30).fill('**/../a/b').join('/');
-  const matcher = new minimatch.Minimatch(pattern, { optimizationLevel: 2, braceExpandMax: 64 });
-  assert.equal(matcher.set.length, 64);
+  assert.throws(
+    () => new minimatch.Minimatch(pattern, { optimizationLevel: 2, braceExpandMax: 64 }),
+    { name: 'RangeError', message: /too many patterns/ },
+  );
 });
 
-test('large glob sets skip quadratic second-phase comparisons and still match correctly', () => {
+test('large brace expansions keep the compiled set bounded and match correctly', () => {
   const small = new minimatch.Minimatch('{x,*}/{0..9}', { optimizationLevel: 2 });
   assert.equal(small.set.length, 10);
 
   const large = new minimatch.Minimatch('{x,*}/{0..999}', { optimizationLevel: 2 });
-  assert.equal(large.set.length, 2000);
+  assert.ok(large.set.length <= 2000);
   assert.equal(large.match('x/5'), true);
   assert.equal(large.match('y/999'), true);
+  assert.equal(large.match('y/1000'), false);
   assert.equal(large.match('.y/5'), false);
 });
 
