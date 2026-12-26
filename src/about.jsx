@@ -19,12 +19,12 @@ export default function About() {
                         <div className= "underline-bar-shorter"></div>
                 </div>
                 <p>
-                    The club meets each week for open practice from <b>3:30-5:30 PM on Saturdays at Appel Commons 303ABC </b>
-                    (upstairs from North Star dining hall) starting on September 26th for the fall 2026 semester. We&apos;ll have tables set up, so bring a friend to play or meet 
+                    The club meets each week for open practice from <b>5:00-7:00 PM on Saturdays at Appel Commons 303ABC </b>
+                    (upstairs from North Star dining hall) starting on Febuary 6th for the spring 2027 semester. We&apos;ll have tables set up, so bring a friend to play or meet 
                     some new people! We will provide paddles and balls (but feel free to bring your own equipment). 
                 </p>
                 <p>
-                    Below is our open practice schedule for the fall 2026 semester! We hope to see you there!
+                    Below is our open practice schedule for the spring 2027 semester! We hope to see you there!
                 </p>
                 <div
                     style={{
