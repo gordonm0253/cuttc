@@ -8,8 +8,14 @@ const react = require('eslint-plugin-react');
 const eslintRequire = createRequire(require.resolve('eslint/package.json'));
 const minimatch = eslintRequire('minimatch');
 
+test('all ESLint consumers resolve the release with the mergeRows fix', () => {
+  for (const consumer of ['eslint', '@eslint/config-array', '@eslint/eslintrc', 'eslint-plugin-react']) {
+    const fromConsumer = createRequire(require.resolve(consumer));
+    assert.equal(fromConsumer('minimatch/package.json').version, '11.0.33', consumer);
+  }
+});
+
 test('ESLint resolves the patched matcher with legacy and named CommonJS APIs', () => {
-  assert.equal(eslintRequire('minimatch/package.json').version, '11.0.11');
   assert.equal(typeof minimatch, 'function');
   assert.equal(minimatch.minimatch, minimatch);
   assert.equal(minimatch('src/home.jsx', '**/*.jsx'), true);
@@ -45,6 +51,15 @@ test('glob preprocessing rejects expansions that exceed braceExpandMax', () => {
     () => new minimatch.Minimatch(pattern, { optimizationLevel: 2, braceExpandMax: 64 }),
     { name: 'RangeError', message: /too many patterns/ },
   );
+});
+
+test('merging wildcards in different path segments keeps alternatives separate', () => {
+  const matcher = new minimatch.Minimatch('{src/*.test.js,src/*.spec.js,app*/index.js,lib*/index.js}');
+  assert.equal(matcher.set.length, 2);
+  assert.equal(matcher.match('src/view.spec.js'), true);
+  assert.equal(matcher.match('library/index.js'), true);
+  assert.equal(matcher.match('src/index.js'), false);
+  assert.equal(matcher.match('app/view.test.js'), false);
 });
 
 test('large brace expansions keep the compiled set bounded and match correctly', () => {

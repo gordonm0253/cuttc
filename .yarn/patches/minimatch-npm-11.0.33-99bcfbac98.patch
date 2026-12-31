@@ -1,0 +1,58 @@
+diff --git a/dist/commonjs/compat.js b/dist/commonjs/compat.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..b1cedd5fd61f5c6a100bbdb7f6c88d0c19329e36
+--- /dev/null
++++ b/dist/commonjs/compat.js
+@@ -0,0 +1,2 @@
++const api = require('./index.min.js');
++module.exports = Object.assign(api.minimatch, api);
+diff --git a/dist/esm/compat.js b/dist/esm/compat.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..deab743fe6800c9b57c8821a7e46fdff17a0d00f
+--- /dev/null
++++ b/dist/esm/compat.js
+@@ -0,0 +1,2 @@
++export * from './index.min.js';
++export { minimatch as default } from './index.min.js';
+diff --git a/package.json b/package.json
+index b830da8e22591ba39b365320edc6e07132320ade..0ffb6612b2a1559e5ca49cfc3b0e32d3b634d26b 100644
+--- a/package.json
++++ b/package.json
+@@ -7,7 +7,7 @@
+     "type": "git",
+     "url": "git+ssh://git@github.com/isaacs/minimatch.git"
+   },
+-  "main": "./dist/commonjs/index.min.js",
++  "main": "./dist/commonjs/compat.js",
+   "types": "./dist/commonjs/index.d.ts",
+   "exports": {
+     "./package.json": "./package.json",
+@@ -26,17 +26,13 @@
+       }
+     },
+     ".": {
+-      "module-sync": {
+-        "types": "./dist/esm/index.d.ts",
+-        "default": "./dist/esm/index.min.js"
+-      },
+       "import": {
+         "types": "./dist/esm/index.d.ts",
+-        "default": "./dist/esm/index.min.js"
++        "default": "./dist/esm/compat.js"
+       },
+       "require": {
+         "types": "./dist/commonjs/index.d.ts",
+-        "default": "./dist/commonjs/index.min.js"
++        "default": "./dist/commonjs/compat.js"
+       }
+     }
+   },
+@@ -87,7 +83,7 @@
+     }
+   },
+   "type": "module",
+-  "module": "./dist/esm/index.min.js",
++  "module": "./dist/esm/compat.js",
+   "dependencies": {
+     "@isaacs/nonrecursive-glob-match": "^1.1.15",
+     "brace-expansion": "^5.1.6"
